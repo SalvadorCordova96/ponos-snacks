@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ponos Snacks — Pedidos</title>
+  <meta name="description" content="Pide hotdogs, hamburguesas, boneless y más en Ponos Snacks, Valle de las Misiones, Mexicali. Tu pedido llega por WhatsApp.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <img class="logo" src="images/logo.png" alt="Logo de Ponos Snacks">
+    <div>
+      <h1 id="nombre-negocio">Ponos Snacks</h1>
+      <p id="direccion"></p>
+      <p id="horario"></p>
+    </div>
+  </header>
+
+  <nav class="categorias" id="categorias"></nav>
+
+  <div class="buscador">
+    <input type="search" id="buscar" placeholder="🔍 Buscar producto...">
+  </div>
+
+  <main id="menu"></main>
+
+  <!-- Barra inferior con el total -->
+  <button class="barra-carrito" id="barra-carrito" hidden>
+    <span id="barra-texto">Ver mi pedido</span>
+    <span id="barra-total">$0</span>
+  </button>
+
+  <!-- Panel del pedido -->
+  <div class="fondo" id="fondo" hidden>
+    <section class="panel-pedido" role="dialog" aria-label="Tu pedido">
+      <button class="cerrar" id="cerrar-panel" aria-label="Cerrar">✕</button>
+      <h2>Tu pedido</h2>
+      <div id="lista-pedido"></div>
+      <p class="total">Total: <strong id="total-pedido">$0</strong></p>
+
+      <div class="entrega">
+        <label><input type="radio" name="entrega" value="domicilio" checked> A domicilio</label>
+        <label><input type="radio" name="entrega" value="recoger"> Recoger en el local</label>
+      </div>
+
+      <input type="text" id="nombre" placeholder="Tu nombre">
+      <input type="text" id="direccion-entrega" placeholder="Dirección de entrega">
+      <textarea id="notas" rows="2" placeholder="Notas (ej. sin cebolla, salsa aparte...)"></textarea>
+
+      <button class="btn-whatsapp" id="btn-whatsapp">Enviar pedido por WhatsApp</button>
+    </section>
+  </div>
+
+  <!-- Detalle de producto al tocarlo -->
+  <div class="fondo" id="fondo-detalle" hidden>
+    <section class="panel-detalle" role="dialog" aria-label="Detalle del producto">
+      <button class="cerrar" id="cerrar-detalle" aria-label="Cerrar">✕</button>
+      <div id="detalle-contenido"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p id="pie"></p>
+  </footer>
+
+  <script src="data/menu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
